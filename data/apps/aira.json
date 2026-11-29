@@ -1,0 +1,21 @@
+{
+    "id":  "aira",
+    "name":  "Sahkarmi Aira",
+    "tagline":  "Open-source AI assistant for Android with optional phone control",
+    "description":  "Aira works with a model endpoint you choose to chat, browse, or assist with tasks in supported apps. Optional Android Accessibility can read window content, capture screenshots and perform gestures after you enable it. Task-related content can be sent to the AI or voice providers you configure. Google ML Kit text recognition is bundled and can report diagnostic metrics. Aira 0.1.54 requires Android 10 or newer on ARM64 and is signed with a debug certificate. Install only the official APK. Updating from 0.1.53 may require uninstalling the older app and can remove local data.",
+    "repo":  "https://github.com/ganguydhrubo/Aira",
+    "category":  "tools",
+    "license":  "Apache-2.0",
+    "website":  "https://sahkarmi.site/aira",
+    "icon":  "https://sahkarmi.site/assets/aira/aira-logo-still-512.webp",
+    "tags":  [
+                 "ai",
+                 "android",
+                 "automation",
+                 "accessibility"
+             ],
+    "antiFeatures":  [
+                         "tracking",
+                         "nonfree-network"
+                     ]
+}
