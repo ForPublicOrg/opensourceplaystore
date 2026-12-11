@@ -1,0 +1,26 @@
+{
+  "id": "tukiwatch",
+  "name": "TukiWatch",
+  "tagline": "A privacy-first app for tracking and viewing live streams across platforms",
+  "description": "TukiWatch keeps your favourite live streams in one Android app. Favourites, settings, and stream resolution all stay on the device: there is no backend service, no account system, and no cloud sync.",
+  "repo": "https://github.com/snowballons/tukiwatch",
+  "category": "media",
+  "license": "SEE-REPO",
+  "screenshots": [
+    "https://raw.githubusercontent.com/snowballons/tukiwatch/main/assets/intro1.png",
+    "https://raw.githubusercontent.com/snowballons/tukiwatch/main/assets/live-screen.png",
+    "https://raw.githubusercontent.com/snowballons/tukiwatch/main/assets/add-stream.png",
+    "https://raw.githubusercontent.com/snowballons/tukiwatch/main/assets/my-list.png"
+  ],
+  "website": "https://tukiwatch.snowballons.com/",
+  "tags": [
+    "live-streaming",
+    "twitch",
+    "streaming",
+    "tracking",
+    "multi-platform",
+    "video",
+    "live"
+  ],
+  "added": "2026-12-08"
+}
