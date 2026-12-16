@@ -175,8 +175,9 @@ could confirm this* (repo archived, no license, not on a known code host, API
 unreachable) become errors, while the ordinary "no `.apk` in the latest release" warning
 does not, because F-Droid and download-page fallbacks are normal.
 
-The workflow runs on `pull_request_target` (a fork's `pull_request` token cannot merge),
-so it never checks out or runs the pull request's code. It checks out `main`, reads the
+The workflow runs on `workflow_run`, after the "Validate app listings" check finishes (a
+fork's `pull_request` token cannot merge, and GitHub blocks `pull_request_target` on public
+repositories by default), so it never checks out or runs the pull request's code. It checks out `main`, reads the
 changed-file list from the API, and copies in the manifests only after their paths pass the
 checks above. What it deliberately does *not* judge is taste: whether an app is worth
 listing, and whether the URLs in a listing point somewhere sensible. Anyone can flag a bad
