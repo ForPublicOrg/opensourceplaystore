@@ -1,0 +1,25 @@
+{
+  "id": "yoio",
+  "name": "yoio",
+  "tagline": "A friendly chat buddy that learns your words, with no AI",
+  "description": "yoio is a Brazilian chat app with a personality of its own. It is not AI and it does not use a language model: it follows rules, learns words and slang from your chats, and builds its own replies word by word.\n\nAsk it things and it looks up public sources inside the chat, then answers in its own way instead of dumping links. It remembers context, can show you everything it remembers about you, and you can delete any of it. There are three modes: Leve (fast and quiet), Normal, and Max (thinks longer before speaking).\n\nAn account is optional (username and password, no email). Research and translation use public web services, so it needs internet for those parts. No ads. Free and open source (MIT), made in Brazil, with support for other languages and countries.",
+  "repo": "https://github.com/bitchballout/yoio-bot",
+  "category": "social",
+  "license": "MIT",
+  "website": "https://yoio.is-a.bot",
+  "download": "https://yoio.is-a.bot/download",
+  "antiFeatures": [
+    "nonfree-network"
+  ],
+  "tags": [
+    "chatbot",
+    "chat",
+    "portuguese",
+    "slang",
+    "dictionary",
+    "markov",
+    "no-ai",
+    "brazil"
+  ],
+  "added": "2026-12-16"
+}
