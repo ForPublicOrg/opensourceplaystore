@@ -5,88 +5,51 @@ name: Auto-merge app publishes
 # human in the loop. Everything else (code, workflows, edits to existing
 # listings, deletions) is left alone for a maintainer to review by hand.
 #
-# Why a schedule: GitHub holds a first-time contributor's pull_request run until a
-# maintainer approves it, and by default blocks pull_request_target on public
-# repositories. Most publishers are first-time contributors, so nothing their pull
-# request triggers can be relied on. Instead this sweeps the open pull requests
-# every few minutes, and also right after "Validate app listings" finishes, which
-# is quicker for people who have contributed before.
+# Why pull_request_target: publishes arrive as forks, and a fork's pull_request
+# run gets a read-only token that cannot merge, and waits for a maintainer's
+# approval when the publisher is a first-time contributor. pull_request_target
+# starts as soon as the pull request is opened, with the repo's own token.
 #
-# It runs from main with the repo's own token, so it NEVER checks out or executes
-# a pull request's code: it checks out main, reads the changed file list from the
-# API, and only copies in the manifests once their paths have been checked, one by
-# one. Each commit is looked at once; the "auto-merge" commit status remembers it.
+# So this job NEVER checks out or executes the pull request's code. It checks out
+# main, reads the changed file list from the API, and only copies in the manifests
+# once their paths have been checked, one by one.
+#
+# REQUIRED SETTING: GitHub blocks pull_request_target on public repositories by
+# default, and runs then end in startup_failure. Settings > Actions > Policies
+# needs an active policy that allows the event for this workflow file.
 
 on:
-  schedule:
-    - cron: "3-59/10 * * * *" # every 10 minutes (GitHub may run it late)
-  workflow_run:
-    workflows: ["Validate app listings"]
-    types: [completed]
-  workflow_dispatch:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: write # to merge the pull request
   pull-requests: write # to label it and comment on it
-  statuses: write # to remember which commits were already checked
   actions: write # to dispatch deploy.yml when hosting on GitHub Pages
 
-# One sweep at a time. Every sweep covers all open pull requests, so it does not
-# matter if GitHub drops a queued one in favour of a newer one.
 concurrency:
-  group: auto-merge
-  cancel-in-progress: false
+  group: auto-merge-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
 
 env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  PR: ${{ github.event.pull_request.number }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }} # the only commit that may be merged
   REPO: ${{ github.repository }}
   MAX_APPS: 5 # at most this many new listings merge unattended in one PR
   MARKER: "<!-- osps-auto-merge -->"
 
 jobs:
-  find-prs:
-    runs-on: ubuntu-latest
-    outputs:
-      prs: ${{ steps.find.outputs.prs }}
-    steps:
-      - name: Which open pull requests have not been checked yet?
-        id: find
-        run: |
-          set -euo pipefail
-          gh api --paginate "repos/$REPO/pulls?state=open&base=main&sort=created&direction=asc&per_page=100" \
-            --jq '.[] | select(.draft == false) | [.number, .head.sha] | @tsv' > open.tsv
-
-          prs=""
-          found=0
-          while IFS=$'\t' read -r pr sha; do
-            seen=$(gh api "repos/$REPO/commits/$sha/status?per_page=100" \
-              --jq '[.statuses[] | select(.context == "auto-merge")] | length')
-            [ "$seen" -eq 0 ] || continue
-            prs="$prs${prs:+,}{\"number\":$pr,\"sha\":\"$sha\"}"
-            found=$((found + 1))
-            [ "$found" -lt 50 ] || break # the next sweep takes the rest
-          done < open.tsv
-          echo "prs=[$prs]" >> "$GITHUB_OUTPUT"
-          echo "To check: [$prs]"
-
   auto-merge:
-    needs: find-prs
-    if: needs.find-prs.outputs.prs != '[]'
+    if: github.event.pull_request.draft == false
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      max-parallel: 1 # so each one is checked against the merges before it
-      matrix:
-        pr: ${{ fromJSON(needs.find-prs.outputs.prs) }}
-    env:
-      PR: ${{ matrix.pr.number }}
-      HEAD_SHA: ${{ matrix.pr.sha }}
     steps:
       - name: Check out main, never the pull request's code
         uses: actions/checkout@v7
         with:
-          ref: main # the latest main, including anything this sweep just merged
+          ref: main # the latest main, including anything merged moments ago
 
       - uses: actions/setup-node@v7
         with:
@@ -150,8 +113,8 @@ jobs:
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
           if [ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]; then
-            # Someone pushed again; the next sweep will pick that up.
-            echo "The pull request moved past $HEAD_SHA; leaving it to the next sweep."
+            # Someone pushed again; that push has its own run.
+            echo "The pull request moved past $HEAD_SHA; leaving it to the newer run."
             echo "stale=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
@@ -270,27 +233,3 @@ jobs:
           if [ "$seen" = "0" ]; then
             gh pr comment "$PR" --body "$MARKER Thanks! 🙌 Something got in the way of merging this automatically (a merge conflict, most likely). A maintainer will take it from here."
           fi
-
-      - name: Remember that this commit was checked
-        # Without this the next sweep would go over the same commit again.
-        if: ${{ !cancelled() && steps.copy.outputs.stale != 'true' }}
-        env:
-          ELIGIBLE: ${{ steps.scope.outputs.eligible }}
-          OK: ${{ steps.check.outputs.ok }}
-          MERGED: ${{ steps.merge.outputs.merged }}
-        run: |
-          set -euo pipefail
-          if [ "$MERGED" = "now" ]; then
-            state=success; description="Merged automatically"
-          elif [ "$MERGED" = "queued" ]; then
-            state=success; description="Passed; GitHub will merge it when checks go green"
-          elif [ "$ELIGIBLE" = "false" ]; then
-            state=pending; description="Waiting for a maintainer to review"
-          elif [ "$OK" = "false" ]; then
-            state=failure; description="The listing did not pass the checks"
-          else
-            state=error; description="Could not merge automatically; a maintainer will look"
-          fi
-          gh api "repos/$REPO/statuses/$HEAD_SHA" -f state="$state" -f context=auto-merge \
-            -f description="$description" \
-            -f target_url="$GITHUB_SERVER_URL/$REPO/actions/runs/$GITHUB_RUN_ID" --silent
