@@ -1,0 +1,18 @@
+{
+  "id": "datapocket",
+  "name": "Setlist Player",
+  "tagline": "Backing-track and setlist player for Android",
+  "description": "Backing-track & setlist player for musicians on Android. Big 4-button manual controls, local & SMB/NAS library sync, auto-quiet phone on Bluetooth speakers, always-on screen, share-in files and links.",
+  "repo": "https://github.com/kholonkin-dacha/datapocket",
+  "category": "media",
+  "license": "MIT",
+  "icon": "https://raw.githubusercontent.com/kholonkin-dacha/datapocket/master/assets/icon/icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/kholonkin-dacha/datapocket/master/screenshots/player_play.jpg",
+    "https://raw.githubusercontent.com/kholonkin-dacha/datapocket/master/screenshots/main_screen.jpg",
+    "https://raw.githubusercontent.com/kholonkin-dacha/datapocket/master/screenshots/found_devices.jpg",
+    "https://raw.githubusercontent.com/kholonkin-dacha/datapocket/master/screenshots/files_list_in_folder.jpg"
+  ],
+  "tags": ["android", "android-application", "audio-player", "backing-tracks", "bluetooth"],
+  "added": "2026-12-21"
+}
