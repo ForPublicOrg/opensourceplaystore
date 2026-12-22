@@ -6,7 +6,7 @@ downloads come straight from the project's own releases (GitHub or F-Droid); rat
 GitHub stars and comments are the repo's own Discussions. See [DESIGN.md](DESIGN.md) for
 the full product design.
 
-- **No backend, no accounts, no tracking**: 100% static files. The one piece of shared
+- **No backend, no accounts**: 100% static files. The one piece of shared
   state is an anonymous per-app download count in Firestore (see [Download counter](#download-counter)).
 - **Fully usable with JavaScript disabled**: real download links and every sort order are
   baked into the HTML (stars · trending · most downloaded · just added · newest projects · updated ·
@@ -115,6 +115,19 @@ DevTools (*Application → Manifest*) shows whether the page is installable. Ins
 one origin, so `opensourceplaystore.com` and `www.opensourceplaystore.com` are separate apps:
 keep the apex as the primary domain. To retire the service worker, publish a `sw.js` that
 calls `self.registration.unregister()`.
+
+## Ads
+
+App pages carry one Google AdSense unit, between the app's links and *More like this*. Every
+other page loads no ad code. Two fields in [site.config.json](site.config.json) control it:
+
+- `adsenseClient`: the publisher id. It also generates `/ads.txt` and the ownership meta tag.
+  Leave it empty to remove ads from the site entirely.
+- `adsenseSlot`: the ad unit's number (AdSense → *Ads → By ad unit → Display ads*, the
+  `data-ad-slot` value). No ad space appears until it is set.
+
+Keep **Auto ads off** in AdSense: with it on, Google also places ads of its own choosing on
+app pages, including pop-over formats and spots beside the Download button.
 
 ## Download counter
 

@@ -347,6 +347,25 @@ const INSTALL_CARD = `<aside class="install-card" id="install-card" aria-label="
    through versioned(): the path is provided by the platform, not public/. */
 const ANALYTICS = '<script defer src="/_vercel/insights/script.js"></script>';
 
+/* Google AdSense: one quiet unit per app page, well below the Download button
+   (ads there tend to imitate one), and nowhere else. The meta tag on every
+   page only proves to Google who owns the site; it loads nothing.
+   The unit needs its id from AdSense (adsenseSlot in site.config.json); until
+   that is set no space is held for it. If the script is blocked, `no-ads`
+   folds the space away. */
+const adsOn = Boolean(config.adsenseClient);
+const ADS_META = adsOn ? `<meta name="google-adsense-account" content="${esc(config.adsenseClient)}">\n` : '';
+const ADS_SCRIPT = adsOn
+  ? `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${esc(config.adsenseClient)}" crossorigin="anonymous" onerror="document.documentElement.classList.add('no-ads')"></script>`
+  : '';
+const AD_UNIT = adsOn && config.adsenseSlot
+  ? `<aside class="ad-slot" aria-label="Advertisement">
+  <p>Advertisement</p>
+  <ins class="adsbygoogle" data-ad-client="${esc(config.adsenseClient)}" data-ad-slot="${esc(config.adsenseSlot)}"></ins>
+  <script>(window.adsbygoogle=window.adsbygoogle||[]).push({});</script>
+</aside>`
+  : '';
+
 /* `key` is matched exactly against the page's `active` id, never derived
    from the href, so no substring surprises. The mobile Search tab shares the
    catalog's key on purpose: it opens /apps/, so it lights up there. */
@@ -388,7 +407,7 @@ function page({ title, description, urlPath, active, content, scripts = [], body
 <title>${esc(fullTitle)}</title>
 <meta name="description" content="${esc(description)}">
 <link rel="canonical" href="${esc(canonical)}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+${ADS_META}<link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="${FONT_URL}" as="font" type="font/woff2" crossorigin>
@@ -399,7 +418,7 @@ function page({ title, description, urlPath, active, content, scripts = [], body
 <meta property="og:url" content="${esc(canonical)}">
 <meta property="og:type" content="website">
 ${image ? `<meta property="og:image" content="${esc(image)}">\n` : ''}${head ? head + '\n' : ''}${THEME_BOOT}
-<noscript><style>.search-box,.nav-search{display:none}</style></noscript>
+<noscript><style>.search-box,.nav-search,.ad-slot{display:none}</style></noscript>
 <style>${CSS}</style>
 </head>
 <body${bodyAttrs}>
@@ -1046,6 +1065,7 @@ ${links.map(([name, label, sub, href]) =>
     `  <li><a href="${esc(href)}" rel="noopener"><span class="link-icon">${ic(name)}</span><span>${label}<span class="link-sub">${sub}</span></span>${ic('arrow-up-right', { cls: 'ic-ext' })}</a></li>`
   ).join('\n')}
 </ul>
+${AD_UNIT}
 ${similarHtml}
 <p class="center meta-line">${updatedLine}</p>
 ${adminLinks}`;
@@ -1060,7 +1080,7 @@ ${adminLinks}`;
       ? ['/js/app.js', '/js/strips.js', '/js/lightbox.js']
       : ['/js/app.js', '/js/strips.js'],
     bodyAttrs: gh ? ` data-github="${esc(gh)}"` : '',
-    head: ldScript,
+    head: ldScript + (ADS_SCRIPT ? '\n' + ADS_SCRIPT : ''),
     image: iconUrl(app, 192),
     mainClass: 'app-page',
     /* An "Install" button here would read as this app's Download button. */
@@ -1269,9 +1289,12 @@ function aboutPage() {
 <p>Found something that shouldn’t be here? Every app page has a <strong>Report</strong> link. Reports are public GitHub issues and removals are fast.</p>
 <p>Want to list your app? It’s a three-minute form: <a href="/publish/">Publish</a>. Updating a listing is a normal pull request.</p>
 <h2>Fast by design</h2>
-<p>The whole site is static files, with no accounts, no tracking scripts, nothing between you and the apps. Pages are tiny and work even with JavaScript switched off.</p>
+<p>The whole site is static files, with no accounts and nothing between you and the apps. Pages are tiny and work even with JavaScript switched off.</p>
 ${counterOn ? `<h2>The one thing we count</h2>
 <p>When you tap an app’s Download button, we add one to that app’s download count: just a number per app, nothing about who you are. Those numbers make the “Most downloaded” order${downloads.total > 0 ? ` (${downloads.total.toLocaleString('en-US')} downloads so far)` : ''}.</p>` : ''}
+${adsOn ? `<h2 id="ads">Ads and cookies</h2>
+<p>App pages can show one ad from Google, marked “Advertisement” and kept away from the Download button.</p>
+<p>Google and its partners use cookies to choose ads based on your visits to this and other websites. You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google’s Ads Settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this information</a>.</p>` : ''}
 </div>`;
 
   return page({
@@ -1394,6 +1417,8 @@ write('offline/index.html', offlineHtml);
 pageCount += 5;
 write('sitemap.xml', sitemap(catalogRoutes));
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${config.baseUrl}/sitemap.xml\n`);
+/* ads.txt names who may sell ads on this domain (Google's fixed seller id). */
+if (adsOn) write('ads.txt', `google.com, ${config.adsenseClient.replace(/^ca-/, '')}, DIRECT, f08c47fec0942fa0\n`);
 write('index.json', JSON.stringify(
   sortedApps.map((a) => ({ id: a.id, name: a.name, repo: a.repo })), null, 1
 ));
