@@ -447,6 +447,7 @@ ${content}
       <a href="/apps/">All apps</a>
       <a href="/about/">How this site works</a>
       <a href="/help/">Help</a>
+      <a href="/privacy/">Privacy</a>
       <a href="/publish/">Publish an app</a>
       <a class="browser-only" href="/help/#app">Get the app</a>
     </nav>
@@ -1294,7 +1295,7 @@ ${counterOn ? `<h2>The one thing we count</h2>
 <p>When you tap an app’s Download button, we add one to that app’s download count: just a number per app, nothing about who you are. Those numbers make the “Most downloaded” order${downloads.total > 0 ? ` (${downloads.total.toLocaleString('en-US')} downloads so far)` : ''}.</p>` : ''}
 ${adsOn ? `<h2 id="ads">Ads and cookies</h2>
 <p>App pages can show one ad from Google, marked “Advertisement” and kept away from the Download button.</p>
-<p>Google and its partners use cookies to choose ads based on your visits to this and other websites. You can turn off personalized ads in <a href="https://adssettings.google.com/" rel="noopener">Google’s Ads Settings</a>, and read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses this information</a>.</p>` : ''}
+<p>Google uses cookies to choose ads. <a href="/privacy/">Our Privacy page</a> says what that means and how to turn off personalized ads.</p>` : ''}
 </div>`;
 
   return page({
@@ -1302,6 +1303,58 @@ ${adsOn ? `<h2 id="ads">Ads and cookies</h2>
     description: 'How the Open Source Play Store works: static site, GitHub-backed listings, downloads straight from each project.',
     urlPath: '/about/',
     active: 'help',
+    content,
+  });
+}
+
+/* ---------------- privacy ---------------- */
+
+/* Every line here describes something the code does (public/js/app.js,
+   install.js, the theme and banner scripts above, ANALYTICS, ADS_SCRIPT).
+   Change one, change the other, and move the date. */
+const PRIVACY_UPDATED = 'December 23, 2026';
+
+function privacyPage() {
+  const content = `
+<section class="page-head">
+  <h1>Privacy</h1>
+  <p>What this site knows about you, in plain words.</p>
+</section>
+<div class="prose">
+<p>There are no accounts here. We never ask for your name, email or phone number.</p>
+${adsOn ? `<h2 id="ads">Ads and cookies</h2>
+<p>App pages can show an ad from Google AdSense. Other pages don’t load ads.</p>
+<p>Third-party vendors, including Google, use cookies to show ads based on your earlier visits to this website or other websites. Google’s advertising cookies let it and its partners do this. To do it, they may also receive details such as your IP address and browser type.</p>
+<ul>
+  <li>Turn off personalized ads from Google in <a href="https://adssettings.google.com/" rel="noopener">Ads Settings</a>.</li>
+  <li>Turn off personalized ads from some other companies at <a href="https://www.aboutads.info/choices/" rel="noopener">aboutads.info</a>.</li>
+  <li>Read <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">how Google uses information from sites that use its services</a>.</li>
+</ul>` : ''}
+<h2>What we count</h2>
+${counterOn ? `<p><strong>Downloads.</strong> When you tap an app’s Download button, we add one to that app’s count, which is kept in Google’s Firestore. We send only which app it was, with no cookies.</p>` : ''}
+<p><strong>Visits to the home page.</strong> We use Vercel Web Analytics there to see how many people visit. It doesn’t use cookies.</p>
+<h2>What stays on your device</h2>
+<p>Your browser remembers a few small things for this site: light or dark colors, messages you’ve closed, which apps you downloaded lately (so we don’t count twice), and copies of pages you’ve opened so they work offline. We never see these. Clearing this site’s data in your browser removes them.</p>
+<h2>Other companies your browser talks to</h2>
+<p>Like any website, the companies that deliver it can see your IP address when your browser asks them for something:</p>
+<ul>
+  <li><strong>Vercel</strong> hosts this site.</li>
+  <li><strong>GitHub, F-Droid and other sites where apps are made</strong> supply app icons, pictures, star counts and downloads.</li>
+${counterOn || adsOn ? `  <li><strong>Google</strong> ${[counterOn && 'keeps the download counts', adsOn && 'supplies the ads'].filter(Boolean).join(' and ')}.</li>` : ''}
+</ul>
+<p>Each one has its own privacy policy. This page covers only this website, not the apps you install.</p>
+<h2>If you publish an app</h2>
+<p>Publishing happens on GitHub, under your own GitHub account. What you send there, including your GitHub name, is public.</p>
+<h2>Questions</h2>
+<p>${registryReady ? `Ask us by <a href="${esc(registryUrl)}/issues" rel="noopener">opening an issue on GitHub</a>. Issues are public, so please leave out anything private.` : 'Ask us on the site’s GitHub page.'}</p>
+<p class="meta-line">Last updated ${PRIVACY_UPDATED}</p>
+</div>`;
+
+  return page({
+    title: 'Privacy',
+    description: 'What this site counts, what stays on your device, and how ads and cookies work here.',
+    urlPath: '/privacy/',
+    active: null,
     content,
   });
 }
@@ -1354,7 +1407,7 @@ function offlinePage() {
 
 function sitemap(catalogRoutes) {
   const urls = [
-    '/', '/publish/', '/help/', '/about/',
+    '/', '/publish/', '/help/', '/about/', '/privacy/',
     ...catalogRoutes,
     ...apps.map((a) => `/app/${a.id}/`),
   ];
@@ -1411,10 +1464,11 @@ for (const app of apps) { write(`app/${app.id}/index.html`, appPage(app)); pageC
 write('publish/index.html', publishPage());
 write('help/index.html', helpPage());
 write('about/index.html', aboutPage());
+write('privacy/index.html', privacyPage());
 write('404.html', notFoundPage());
 const offlineHtml = offlinePage();
 write('offline/index.html', offlineHtml);
-pageCount += 5;
+pageCount += 6;
 write('sitemap.xml', sitemap(catalogRoutes));
 write('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${config.baseUrl}/sitemap.xml\n`);
 /* ads.txt names who may sell ads on this domain (Google's fixed seller id). */
