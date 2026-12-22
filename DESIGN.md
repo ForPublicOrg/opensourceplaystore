@@ -6,7 +6,7 @@ GitHub Releases. Ratings are GitHub stars. Comments are the repo's own Discussio
 
 ## Product principles
 
-1. **No backend, no accounts, no tracking.** 100% static files. Publishing rides on
+1. **No backend, no accounts.** 100% static files. Publishing rides on
    GitHub's own login and pull-request flow. The one piece of shared state is an
    anonymous per-app download count in Cloud Firestore, written straight from the
    browser (`firestore.rules` allows public reads and a `+1` per write, nothing else),
@@ -17,7 +17,10 @@ GitHub Releases. Ratings are GitHub stars. Comments are the repo's own Discussio
 3. **Simple enough for a 10-year-old.** Icon + word navigation, grade-3 reading level,
    one big obvious action per page, no jargon ("the app's home page", not "repository"),
    no dead ends: every empty state suggests the next tap.
-4. **Quick publishing, honest trust signals.** Light automated validation only (schema,
+4. **One quiet ad, never near Download.** App pages hold a single labelled AdSense unit
+   after the app's links and before *More like this*: fixed height so nothing shifts, folded
+   away when there is no ad. No other page loads ad code, and Auto ads stay off.
+5. **Quick publishing, honest trust signals.** Light automated validation only (schema,
    repo exists & public, no duplicates). In place of review: visible license, stars,
    owner name, last-updated date, anti-feature disclosures, and a one-tap report link.
 

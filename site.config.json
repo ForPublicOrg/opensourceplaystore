@@ -5,5 +5,7 @@
   "registryRepo": "ForPublicOrg/opensourceplaystore",
   "registryBranch": "main",
   "firestoreProject": "opensourceplaystore",
+  "adsenseClient": "ca-pub-6343301891816750",
+  "adsenseSlot": "",
   "tagline": "Free apps made by people, for people"
 }
