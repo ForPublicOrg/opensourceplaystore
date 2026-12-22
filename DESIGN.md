@@ -79,6 +79,7 @@ URL. "Report this app" opens a pre-filled issue on the site repo (the moderation
 | Publish | `/publish/` | paste repo URL → autofill → category chips → "still in testing?" checkbox → checklist → GitHub handoff |
 | Help | `/help/` | install-an-APK guide (4 steps) + FAQ (incl. what In testing means) |
 | About | `/about/` | how the site works, for skeptical parents and developers |
+| Privacy | `/privacy/` | ads and cookies, what is counted, what stays on the device; linked from every footer |
 | 404 | `/404.html` | friendly, links back to browse |
 | Offline | `/offline/` | what the service worker shows for a page you haven't opened when there's no internet; noindex, not in the sitemap |
 
