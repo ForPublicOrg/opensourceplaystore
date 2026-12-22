@@ -1,0 +1,21 @@
+{
+  "id": "dynamicplayer",
+  "name": "DynamicPlayer",
+  "tagline": "A music controller in the style of Dynamic Island. Android app.",
+  "description": "It puts a Dynamic Island-style \"island\" at the top of your screen that stays there at all times. Tap it and it expands into a music card where you can control whatever is playing — Spotify or any other media app (it uses MediaSession, so it works with basically everything).\n\nFeatures:\n- Always-visible island, tap to expand with a springy morph animation\n- Album art, title/artist, prev/play-pause/next, seek bar, volume slider\n- Tap the album art to open the source app\n- Liquid Glass-style or plain black card\n- Customizable island position, size, and shape (so you can fit it around your punch-hole camera)\n- English / Japanese UI\n- Free, MIT licensed, no ads, no tracking\n\n(Built with Muse AI, designed and tested by me.)",
+  "repo": "https://github.com/ezapps-1234/DynamicPlayer---island-Ui",
+  "category": "media",
+  "license": "MIT",
+  "screenshots": [
+    "https://raw.githubusercontent.com/ezapps-1234/DynamicPlayer---island-Ui/refs/heads/main/docs/screenshot-island.png",
+    "https://raw.githubusercontent.com/ezapps-1234/DynamicPlayer---island-Ui/refs/heads/main/docs/screenshot-card.png"
+  ],
+  "tags": [
+    "android",
+    "dynamic-island",
+    "java",
+    "music-player",
+    "overlay"
+  ],
+  "added": "2026-12-13"
+}

@@ -6,13 +6,21 @@ name: Auto-merge app publishes
 # listings, deletions) is left alone for a maintainer to review by hand.
 #
 # Why pull_request_target: publishes arrive as forks, and a fork's pull_request
-# run gets a read-only token that cannot merge. pull_request_target runs with the
-# repo's own token, so this job NEVER checks out or executes the pull request's
-# code. It checks out main, reads the changed file list from the API, and only
-# copies in the manifests once their paths have been checked, one by one.
+# run gets a read-only token that cannot merge, and waits for a maintainer's
+# approval when the publisher is a first-time contributor. pull_request_target
+# starts as soon as the pull request is opened, with the repo's own token.
+#
+# So this job NEVER checks out or executes the pull request's code. It checks out
+# main, reads the changed file list from the API, and only copies in the manifests
+# once their paths have been checked, one by one.
+#
+# REQUIRED SETTING: GitHub blocks pull_request_target on public repositories by
+# default, and runs then end in startup_failure. Settings > Actions > Policies
+# needs an active policy that allows the event for this workflow file.
 
 on:
   pull_request_target:
+    branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
@@ -28,6 +36,7 @@ env:
   GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   PR: ${{ github.event.pull_request.number }}
+  HEAD_SHA: ${{ github.event.pull_request.head.sha }} # the only commit that may be merged
   REPO: ${{ github.repository }}
   MAX_APPS: 5 # at most this many new listings merge unattended in one PR
   MARKER: "<!-- osps-auto-merge -->"
@@ -39,6 +48,8 @@ jobs:
     steps:
       - name: Check out main, never the pull request's code
         uses: actions/checkout@v7
+        with:
+          ref: main # the latest main, including anything merged moments ago
 
       - uses: actions/setup-node@v7
         with:
@@ -48,8 +59,10 @@ jobs:
         id: scope
         run: |
           set -euo pipefail
-          gh api --paginate "repos/$REPO/pulls/$PR/files" \
-            --jq '.[] | [.status, .filename] | @tsv' > changed.tsv
+          # Ask about the exact commit that would be merged, not "the pull request",
+          # whose contents could be swapped between this check and the merge.
+          gh api "repos/$REPO/compare/main...$HEAD_SHA" \
+            --jq '.files[] | [.status, .filename] | @tsv' > changed.tsv
 
           eligible=true
           reason=""
@@ -95,9 +108,16 @@ jobs:
 
       - name: Copy the new manifests onto main
         if: steps.scope.outputs.eligible == 'true'
+        id: copy
         run: |
           set -euo pipefail
           git fetch --no-tags --depth=1 origin "refs/pull/$PR/head"
+          if [ "$(git rev-parse FETCH_HEAD)" != "$HEAD_SHA" ]; then
+            # Someone pushed again; that push has its own run.
+            echo "The pull request moved past $HEAD_SHA; leaving it to the newer run."
+            echo "stale=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # Safe because every path was pattern-checked above: no directories,
           # no traversal, nothing outside data/apps/.
           git checkout FETCH_HEAD -- ${{ steps.scope.outputs.files }}
@@ -113,7 +133,7 @@ jobs:
           done
 
       - name: Validate the listings and build the site
-        if: steps.scope.outputs.eligible == 'true'
+        if: steps.scope.outputs.eligible == 'true' && steps.copy.outputs.stale != 'true'
         id: check
         run: |
           set -uo pipefail
@@ -139,11 +159,11 @@ jobs:
 
           body="Published from #$PR. Checked automatically: schema, no duplicate repo, the repo is public, licensed and not archived, and the site still builds."
 
-          if gh pr merge "$PR" --squash --subject "$subject" --body "$body"; then
+          if gh pr merge "$PR" --squash --match-head-commit "$HEAD_SHA" --subject "$subject" --body "$body"; then
             echo "merged=now" >> "$GITHUB_OUTPUT"
           else
             echo "Direct merge refused (branch protection?); asking GitHub to merge when checks go green."
-            gh pr merge "$PR" --auto --squash --subject "$subject" --body "$body"
+            gh pr merge "$PR" --auto --squash --match-head-commit "$HEAD_SHA" --subject "$subject" --body "$body"
             echo "merged=queued" >> "$GITHUB_OUTPUT"
           fi
 
