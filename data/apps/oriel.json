@@ -1,0 +1,26 @@
+{
+  "id": "oriel",
+  "name": "Oriel",
+  "tagline": "Watch YouTube with a fluid liquid glass interface.",
+  "description": "Oriel is an independent open-source YouTube client for Android by khush2003. Watch videos and Shorts, use picture-in-picture or background playback, and keep your own local playlists and history. You can use it signed out or optionally connect a YouTube account. Built with Kotlin, Jetpack Compose and Media3. Android 8 or newer. YouTube is a non-free service and may restrict accounts that use unofficial clients.",
+  "repo": "https://github.com/khush2003/oriel",
+  "category": "media",
+  "license": "GPL-3.0-only",
+  "icon": "https://raw.githubusercontent.com/khush2003/oriel/main/assets/icon.svg",
+  "screenshots": [
+    "https://raw.githubusercontent.com/khush2003/oriel/main/assets/hero.webp",
+    "https://raw.githubusercontent.com/khush2003/oriel/main/assets/screens.webp"
+  ],
+  "download": "https://github.com/khush2003/oriel/releases/latest",
+  "added": "2026-12-24",
+  "tags": [
+    "youtube",
+    "video",
+    "player",
+    "picture-in-picture",
+    "android"
+  ],
+  "antiFeatures": [
+    "nonfree-network"
+  ]
+}
