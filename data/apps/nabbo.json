@@ -1,0 +1,14 @@
+{
+  "id": "nabbo",
+  "name": "Nabbo",
+  "tagline": "Download video and audio to keep offline",
+  "description": "Nabbo is a free, open-source video and audio downloader for Android. Paste a link, pick a quality, and save it to play offline. No ads and no account.",
+  "repo": "https://github.com/saha-likhon/Nabbo",
+  "category": "media",
+  "license": "GPL-3.0",
+  "website": "https://getnabbo.asf.run/",
+  "packageId": "com.sahalikhon.yoink",
+  "icon": "https://raw.githubusercontent.com/saha-likhon/Nabbo/main/fastlane/metadata/android/en-US/images/icon.png",
+  "tags": ["downloader", "video", "audio", "offline"],
+  "status": "testing"
+}
