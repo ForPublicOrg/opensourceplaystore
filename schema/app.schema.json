@@ -70,6 +70,12 @@
       "maxLength": 100,
       "description": "Optional F-Droid package id (e.g. org.videolan.vlc). Used to offer a direct APK download when the GitHub release has none."
     },
+    "packageId": {
+      "type": "string",
+      "pattern": "^[A-Za-z][A-Za-z0-9_]*(\\.[A-Za-z][A-Za-z0-9_]*)+$",
+      "maxLength": 100,
+      "description": "Optional Android application id (e.g. org.videolan.vlc). Informational only: use fdroid if the app is on F-Droid."
+    },
     "download": {
       "type": "string",
       "pattern": "^https://",

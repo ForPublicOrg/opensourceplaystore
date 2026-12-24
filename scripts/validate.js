@@ -38,10 +38,11 @@ const ID_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const REPO_RE = /^https:\/\/(github\.com|gitlab\.com|codeberg\.org|bitbucket\.org)\/[^/\s]+\/[^/\s]+$/;
 const HTTPS_RE = /^https:\/\//;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+const PACKAGE_ID_RE = /^[A-Za-z][A-Za-z0-9_]*(\.[A-Za-z][A-Za-z0-9_]*)+$/;
 const ANTI_FEATURES = ['ads', 'tracking', 'nonfree-network', 'nonfree-assets'];
 const KNOWN_FIELDS = [
   'id', 'name', 'tagline', 'description', 'repo', 'category', 'license',
-  'icon', 'screenshots', 'website', 'download', 'fdroid', 'added', 'tags', 'antiFeatures',
+  'icon', 'screenshots', 'website', 'download', 'fdroid', 'packageId', 'added', 'tags', 'antiFeatures',
   'status',
 ];
 
@@ -119,6 +120,9 @@ function checkManifest(fileName, app) {
   }
   if (app.fdroid !== undefined && (!isString(app.fdroid) || !/^[A-Za-z0-9_.]+$/.test(app.fdroid) || app.fdroid.length > 100)) {
     err('fdroid must be a package id like org.example.app');
+  }
+  if (app.packageId !== undefined && (!isString(app.packageId) || !PACKAGE_ID_RE.test(app.packageId) || app.packageId.length > 100)) {
+    err('packageId must be an Android application id like org.example.app');
   }
   if (app.tags !== undefined) {
     if (!Array.isArray(app.tags) || app.tags.length > 10 ||
