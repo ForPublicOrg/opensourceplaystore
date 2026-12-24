@@ -1,0 +1,12 @@
+{
+  "id": "nokshi-keyboard",
+  "name": "Nokshi Keyboard",
+  "tagline": "Free Bangla keyboard for Android, with no ads",
+  "description": "Nokshi Keyboard is a free Bangla keyboard for Android. It offers phonetic, Jatiya and Probhat layouts, Banglish typing, emoji, GIFs and themes, with no ads.",
+  "repo": "https://github.com/saha-likhon/Nokshi-Keyboard",
+  "category": "tools",
+  "license": "Apache-2.0",
+  "website": "https://getnokshi.asf.run/",
+  "packageId": "com.likhon.nokshikeyboard",
+  "tags": ["keyboard", "bangla", "bengali", "typing"]
+}
