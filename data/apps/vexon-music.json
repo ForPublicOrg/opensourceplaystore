@@ -1,0 +1,12 @@
+{
+  "id": "vexon-music",
+  "name": "VEXON MUSIC",
+  "tagline": "Free offline music player, no ads or account",
+  "description": "VEXON MUSIC is a free offline music player for Android. Play the music already on your phone, with no ads and no account needed.",
+  "repo": "https://github.com/saha-likhon/VEXON-MUSIC",
+  "category": "media",
+  "license": "Apache-2.0",
+  "website": "https://vexonmusic.asf.run/",
+  "packageId": "com.likhon.totomusic",
+  "tags": ["music", "player", "offline", "audio"]
+}
