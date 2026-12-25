@@ -8,5 +8,6 @@
   "license": "Apache-2.0",
   "website": "https://vexonmusic.asf.run/",
   "packageId": "com.likhon.totomusic",
-  "tags": ["music", "player", "offline", "audio"]
+  "tags": ["music", "player", "offline", "audio"],
+  "icon": "https://raw.githubusercontent.com/saha-likhon/VEXON-MUSIC/main/assets/icon.png"
 }
