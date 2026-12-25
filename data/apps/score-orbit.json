@@ -1,0 +1,27 @@
+{
+  "id": "score-orbit",
+  "name": "Score Orbit",
+  "tagline": "A shared ring scorekeeper for game night",
+  "description": "Score Orbit is a scorekeeper for game night. It puts every player on one shared dial in the middle of the table.\n\nDrag around the ring the way you dial an old rotary phone. A full turn adds points, and the dial snaps back with a spring. Anyone at the table can reach over and add their own score.\n\nUse solo play, or split players into teams. The app shows who leads with a leaderboard, keeps a game history, and has a turn timer. It works fully offline, has no ads, and asks for no account.",
+  "repo": "https://github.com/hannad4/score-orbit",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "screenshots": [
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/board.png",
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/teams.png",
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/leaderboard.png",
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/players.png",
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/history.png",
+    "https://raw.githubusercontent.com/hannad4/score-orbit/master/docs/shots/settings.png"
+  ],
+  "packageId": "com.scoreorbit.android",
+  "tags": [
+    "scorekeeper",
+    "board games",
+    "game night",
+    "tabletop",
+    "scores",
+    "party games"
+  ],
+  "added": "2026-12-25"
+}
