@@ -8,5 +8,6 @@
   "license": "Apache-2.0",
   "website": "https://getnokshi.asf.run/",
   "packageId": "com.likhon.nokshikeyboard",
-  "tags": ["keyboard", "bangla", "bengali", "typing"]
+  "tags": ["keyboard", "bangla", "bengali", "typing"],
+  "icon": "https://raw.githubusercontent.com/saha-likhon/Nokshi-Keyboard/main/assets/icon.png"
 }
