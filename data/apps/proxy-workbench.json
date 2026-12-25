@@ -1,0 +1,16 @@
+{
+  "id": "proxy-workbench",
+  "name": "Proxy Workbench (Workbench VPN)",
+  "tagline": "Free open-source VPN and free proxies in one app",
+  "description": "On Android 10 and newer, Proxy Workbench (shown as Workbench VPN on the phone) checks public server connections on your device, can select an available connection and look for another if one stops working. No account or subscription is required. You can also find and copy proxies for a site you are allowed to access.\n\nPublic servers are run by third parties, not the app project. They can see some network information, and the app does not guarantee anonymity. Optional features may use external services. Check the project's safety guide before use. The project publishes separate APKs for ARM64, ARMv7 and x86_64; select the right file for your device from the official download page if the default APK is incompatible. The desktop app is also available for Windows, macOS and Linux.",
+  "repo": "https://github.com/DavidVoitenko/proxy-workbench",
+  "category": "security",
+  "license": "GPL-3.0-only",
+  "icon": "https://raw.githubusercontent.com/DavidVoitenko/proxy-workbench/v4.1.1/docs/assets/icon.png",
+  "website": "https://proxyworkbench.com/",
+  "packageId": "org.proxyworkbench.vpn",
+  "download": "https://proxyworkbench.com/download.html",
+  "added": "2026-12-25",
+  "tags": ["vpn", "proxy", "android", "android tv", "network"],
+  "antiFeatures": ["nonfree-network"]
+}
