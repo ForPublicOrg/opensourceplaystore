@@ -1,0 +1,21 @@
+{
+  "id": "svoi",
+  "name": "SVOI",
+  "tagline": "Switch VPN servers from your Android home screen",
+  "description": "Import a subscription or a server profile you already have. SVOI for Android uses Xray to connect. Tap the power button on the home screen widget to connect or disconnect, or tap the server name to choose another server. You can also switch servers from the active notification and toggle the connection from Quick Settings.\n\nThis preview has a Russian interface and requires Android 8 or later. SVOI does not supply VPN servers or a subscription. Choose the ARM64 APK for most current phones.",
+  "repo": "https://github.com/1atex/svoi",
+  "category": "internet",
+  "license": "MIT",
+  "icon": "https://raw.githubusercontent.com/1atex/svoi/7167a06af2c674b0cb8841e2b2412374e83a33fb/assets/svoi-icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/1atex/svoi/7167a06af2c674b0cb8841e2b2412374e83a33fb/docs/assets/android15-home.png",
+    "https://raw.githubusercontent.com/1atex/svoi/7167a06af2c674b0cb8841e2b2412374e83a33fb/docs/assets/android15-servers.png"
+  ],
+  "website": "https://svoi.space/en/",
+  "download": "https://github.com/1atex/svoi/releases/tag/android-v0.1.0-preview.15",
+  "packageId": "dev.svoi.app.preview",
+  "tags": ["vpn", "xray", "widget", "quick settings"],
+  "status": "testing",
+  "antiFeatures": ["nonfree-network"],
+  "added": "2026-12-26"
+}
