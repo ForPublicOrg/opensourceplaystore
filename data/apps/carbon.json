@@ -1,0 +1,28 @@
+{
+  "id": "carbon",
+  "name": "Carbon",
+  "tagline": "Free, open-source VPN for Android with multiple connection methods",
+  "description": "Carbon is a free, open-source VPN for Android 7 and newer, designed for heavily filtered networks. It offers built-in connection options, custom server imports and subscriptions, per-app routing, and VPN sharing over hotspot or USB without root. It supports multiple connection engines including WireGuard, Xray and sing-box.\n\nNo paid subscription or ads. Some connection options rely on external services; Mozilla options require a free Firefox account. Download the official APK from GitHub Releases. Licensed under AGPL-3.0.",
+  "repo": "https://github.com/sinamp00/Carbon",
+  "category": "internet",
+  "license": "AGPL-3.0",
+  "icon": "https://raw.githubusercontent.com/sinamp00/Carbon/HEAD/docs/assets/icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/sinamp00/Carbon/HEAD/docs/assets/showcase.png"
+  ],
+  "website": "https://sinamp00.github.io/Carbon/",
+  "tags": [
+    "vpn",
+    "android",
+    "anti-censorship",
+    "wireguard",
+    "xray",
+    "sing-box",
+    "proxy",
+    "hotspot"
+  ],
+  "antiFeatures": [
+    "nonfree-network"
+  ],
+  "added": "2026-12-27"
+}
