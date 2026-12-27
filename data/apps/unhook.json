@@ -1,0 +1,18 @@
+{
+  "id": "unhook",
+  "name": "unhook",
+  "tagline": "The quiet record of the days you stay away",
+  "description": "Unhook is a quiet record of the habits you are stepping away from. Each habit is a vessel: give it 2 to 10 tanks for its parts in split mode, or one tank for the whole thing in together mode, and a slip empties one tank without erasing the others.\n\nRanks rise with the average days held, from prisoner to champion, and the chronicle keeps every slip, the days lost, the reason when given and the rank before and after. You can add optional slip times, record several tanks as linked slips, and export a raw copy of the log.\n\nEverything stays on the device: no account, no network, no analytics, no ads.",
+  "repo": "https://github.com/hammer1900/unhook",
+  "category": "productivity",
+  "license": "GPL-3.0-or-later",
+  "icon": "https://raw.githubusercontent.com/hammer1900/unhook/main/fastlane/metadata/android/en-US/images/icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/hammer1900/unhook/main/docs/images/01-vessel.png",
+    "https://raw.githubusercontent.com/hammer1900/unhook/main/docs/images/02-slip.png",
+    "https://raw.githubusercontent.com/hammer1900/unhook/main/docs/images/04-chronicle.png"
+  ],
+  "packageId": "io.github.hammer1900.unhook",
+  "tags": ["habit", "tracker", "offline", "privacy"],
+  "added": "2026-12-27"
+}
