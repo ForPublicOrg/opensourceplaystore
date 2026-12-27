@@ -1,0 +1,19 @@
+{
+  "id": "done-launcher",
+  "name": "Done Launcher",
+  "tagline": "A quiet, text-first home screen that gets you off your phone",
+  "description": "Done (formerly Still) is a text-first Android home screen built to get you off your phone, not keep you on it. Unlock, do the thing you came for, done.\n\nHome shows the clock, date, battery, weather, screen time and up to five apps as plain words. The rest live in your drawer, with search, custom categories and an A–Z rail. Hide apps you keep but never want to see, opt in to a calm review of apps not opened in 30, 60 or 90 days, and double-tap to lock.\n\nNo icon grid, widgets, notification badges, ads, tracking, accounts or paywall. Data stays on the device; the only network use is weather.",
+  "repo": "https://github.com/hammer1900/done-launcher",
+  "category": "tools",
+  "license": "GPL-3.0-or-later",
+  "icon": "https://raw.githubusercontent.com/hammer1900/done-launcher/main/fastlane/metadata/android/en-US/images/icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/hammer1900/done-launcher/main/docs/marketing/home-v110.png",
+    "https://raw.githubusercontent.com/hammer1900/done-launcher/main/docs/marketing/drawer-v110.png",
+    "https://raw.githubusercontent.com/hammer1900/done-launcher/main/docs/marketing/settings-v110.png"
+  ],
+  "website": "https://hammer1900.github.io/done-launcher/",
+  "packageId": "io.github.hammer1900.done",
+  "tags": ["launcher", "minimal", "focus", "offline", "privacy"],
+  "added": "2026-12-27"
+}
