@@ -1,0 +1,11 @@
+{
+  "id": "podstem",
+  "name": "Podstem",
+  "tagline": "AirPods settings and features on Android, no iPhone needed",
+  "description": "Podstem is a free and open source app that brings AirPods settings and features to Android without an iPhone: noise control, battery, ear detection, head gestures, Live Listen, background sounds and heart rate on AirPods Pro 3. No ads, no account and no internet permission.\n\nIt is a fork of LibrePods by Kavish Devar and contributors, who worked out how AirPods talk and wrote most of the code. Claude Code wrote much of the code this fork adds.\n\nThis is a beta, tested on one phone and one pair so far: a Galaxy S23 with Android 17 and AirPods Pro 3. Many phones below Android 17 only get the basics like battery and ear detection, so check the table in the README before installing.",
+  "repo": "https://github.com/Harshit-sehgal/Podstem",
+  "category": "tools",
+  "license": "SEE-REPO",
+  "status": "testing",
+  "added": "2026-12-28"
+}
