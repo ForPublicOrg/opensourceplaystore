@@ -1,0 +1,19 @@
+{
+  "id": "shirabe",
+  "name": "Shirabe",
+  "tagline": "Free open-source music player: stream online, play offline, synced lyrics.",
+  "description": "Shirabe is a free, open-source Android music player (GPL-3.0) by Rakesh Saha Likhon. Stream music online or play your offline library, with synced lyrics, a studio equalizer, a visualizer and offline downloads. No ads and no personal tracking; anonymous statistics can be turned off. Version 1.0.0, package com.sahalikhon.shirabe, about 4.9 MB, for Android 8.0 to 16.",
+  "repo": "https://github.com/saha-likhon/shirabe",
+  "category": "media",
+  "license": "GPL-3.0",
+  "icon": "https://raw.githubusercontent.com/saha-likhon/shirabe/main/app/src/main/res/drawable-nodpi/shirabe_icon.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/saha-likhon/shirabe/main/docs/screenshots/online.png",
+    "https://raw.githubusercontent.com/saha-likhon/shirabe/main/docs/screenshots/library.png",
+    "https://raw.githubusercontent.com/saha-likhon/shirabe/main/docs/screenshots/equalizer.png",
+    "https://raw.githubusercontent.com/saha-likhon/shirabe/main/docs/screenshots/appearance.png"
+  ],
+  "website": "https://getshirabe.asf.run/",
+  "tags": ["music", "music-player", "streaming", "lyrics", "equalizer", "offline", "kotlin", "jetpack-compose"],
+  "status": "stable"
+}
