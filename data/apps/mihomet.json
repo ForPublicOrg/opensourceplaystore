@@ -1,0 +1,26 @@
+{
+  "id": "mihomet",
+  "name": "Mihomet",
+  "tagline": "Use your own proxy subscription and see what the import keeps",
+  "description": "Mihomet is an Android app for connecting through proxy servers you already have. Bring a compatible subscription link or configuration file. It converts supported Xray and sing-box JSON, Clash YAML and common share links into a profile for the Mihomo (Clash.Meta) engine. The conversion report shows settings that could not be carried over. Conversion is not guaranteed to be lossless.\n\nYou can choose servers, route individual apps and see traffic statistics. The regular Android VPN mode works without root, and optional transparent proxy modes require root. Mihomet has no servers or subscriptions of its own. It supports Android 8 and newer, with English and Russian interfaces.\n\nThe app sends a device-binding identifier to your subscription provider by default; you can turn it off in subscription settings. Its code was generated with AI under the maintainer's direction, and the project has not undergone an independent security audit.",
+  "repo": "https://github.com/mihomet/mihomet",
+  "category": "security",
+  "license": "GPL-3.0",
+  "icon": "https://raw.githubusercontent.com/mihomet/mihomet/v1.4.0/docs/site-assets/logo.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/mihomet/mihomet/v1.4.0/docs/screenshots/profiles.png"
+  ],
+  "website": "https://mihomet.cmd.page/en/",
+  "packageId": "org.mihomet.app",
+  "tags": [
+    "proxy",
+    "vpn",
+    "mihomo",
+    "clash",
+    "xray",
+    "sing-box",
+    "subscription",
+    "per-app proxy"
+  ],
+  "added": "2026-12-29"
+}
