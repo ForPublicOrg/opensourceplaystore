@@ -1,0 +1,26 @@
+{
+  "id": "micdrop",
+  "name": "MicDrop",
+  "tagline": "Hear your Windows PC on your phone, even with the screen locked",
+  "description": "Take a break from your desk and keep listening to a video, or hear the chime when a job on your PC finishes. Up to four phones can listen at once. Use your own headphones and set your own volume.\n\nUse the free Windows 11 x64 app and a phone with Android 12 or newer (arm64). Put them on the same network. Scan the code on your PC, then compare the request IDs before you approve. You can listen with the mic off. To use the phone as a PC mic, you also need a virtual audio cable on the PC.\n\nThis download is the free developer APK. Install updates by hand. The separate Google Play app is a one-time purchase with store updates.",
+  "repo": "https://github.com/maskarauder/MicDrop",
+  "category": "media",
+  "license": "MPL-2.0",
+  "packageId": "com.maskarauder.micdrop.dev",
+  "icon": "https://raw.githubusercontent.com/maskarauder/MicDrop/91f7cf4a8d19df0bf69b12b5220e72c86d0f0d66/apps/android/play-store/icon-512.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/maskarauder/MicDrop/91f7cf4a8d19df0bf69b12b5220e72c86d0f0d66/apps/android/play-store/screenshots/01-connection-setup.png",
+    "https://raw.githubusercontent.com/maskarauder/MicDrop/91f7cf4a8d19df0bf69b12b5220e72c86d0f0d66/apps/android/play-store/screenshots/02-connected-audio-output.png"
+  ],
+  "website": "https://github.com/maskarauder/MicDrop/blob/main/docs/ANDROID.md",
+  "download": "https://github.com/maskarauder/MicDrop/releases/latest",
+  "tags": [
+    "pc audio",
+    "windows",
+    "wifi",
+    "headphones",
+    "microphone",
+    "wireless speaker"
+  ],
+  "added": "2026-12-29"
+}
