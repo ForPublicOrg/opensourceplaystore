@@ -1,0 +1,28 @@
+{
+  "id": "anyshot",
+  "name": "AnyShot",
+  "tagline": "Manage, edit and search Android screenshots on your device.",
+  "description": "For everyday use, download the Standard APK (without -power in its filename) from the GitHub Releases page. The Power APK is intended for advanced Root, Shizuku and LSPosed users.\n\nAnyShot is an open-source screenshot manager for Android. Its customizable floating toolbar lets you edit, copy, blur, mark up, pin or auto-delete screenshots. Search screenshots by their text and organize them into collections or a biometric-protected private vault. Recent releases add scrolling screenshots and live text selection.\n\nFree, GPL-3.0, Android 7.0+. OCR and QR recognition use proprietary Google ML Kit on-device and may require an initial Google Play services model download.",
+  "repo": "https://github.com/matheeshaera-beep/AnyShot",
+  "category": "tools",
+  "license": "GPL-3.0",
+  "icon": "https://raw.githubusercontent.com/matheeshaera-beep/AnyShot/main/app/src/main/res/drawable/ic_anyshot_logo.png",
+  "screenshots": [
+    "https://raw.githubusercontent.com/matheeshaera-beep/AnyShot/main/public/assets/screenshots/floating-bar-live.png",
+    "https://raw.githubusercontent.com/matheeshaera-beep/AnyShot/main/public/assets/screenshots/floating-bar-position.png"
+  ],
+  "website": "https://github.com/matheeshaera-beep/AnyShot",
+  "tags": [
+    "screenshot",
+    "screenshot manager",
+    "ocr",
+    "privacy",
+    "editor",
+    "auto-delete",
+    "android"
+  ],
+  "antiFeatures": [
+    "nonfree-network"
+  ],
+  "added": "2027-01-01"
+}
