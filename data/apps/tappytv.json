@@ -1,0 +1,14 @@
+{
+  "id": "tappytv",
+  "name": "TappyTV",
+  "tagline": "Simple IPTV player for Android TV that plays your own lists",
+  "description": "TappyTV is a simple, free and open-source IPTV player for Android TV. It plays your own M3U lists, with favorites, search, filters for country and quality, and up to 30 seconds of buffer.\n\nNo account, no ads, no tracking. No channels are included. You can try a demo in the browser on the app's website.\n\nThe pictures show demo channels.",
+  "repo": "https://github.com/tylerdurden4285/TappyTV",
+  "category": "media",
+  "license": "GPL-3.0",
+  "icon": "https://tylerdurden4285.github.io/TappyTV/tappy.png",
+  "screenshots": ["https://tylerdurden4285.github.io/TappyTV/home.png", "https://tylerdurden4285.github.io/TappyTV/watching.jpg", "https://tylerdurden4285.github.io/TappyTV/filtered.png", "https://tylerdurden4285.github.io/TappyTV/country.png", "https://tylerdurden4285.github.io/TappyTV/lists.png"],
+  "website": "https://tylerdurden4285.github.io/TappyTV/",
+  "packageId": "com.td.tappytv",
+  "tags": ["iptv", "live-tv", "android-tv", "m3u", "player"]
+}
